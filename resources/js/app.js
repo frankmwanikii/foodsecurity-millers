@@ -163,20 +163,6 @@ function syncFooter() {
 window.addEventListener('resize', syncFooter);
 syncFooter();
 
-qsa('[data-feed-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-        const id = tab.getAttribute('data-feed-tab');
-        qsa('[data-feed-tab]').forEach((other) => {
-            const active = other === tab;
-            other.setAttribute('aria-selected', active ? 'true' : 'false');
-            other.classList.toggle('is-active', active);
-        });
-        qsa('[data-feed-panel]').forEach((panel) => {
-            panel.hidden = panel.getAttribute('data-feed-panel') !== id;
-        });
-    });
-});
-
 if (!reducedMotion) {
     qs('[data-hero]')?.classList.add('is-ready');
 

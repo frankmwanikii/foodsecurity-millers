@@ -6,6 +6,8 @@ return [
     'tagline' => 'Leading the Way in Premium Flour and Animal Feed Manufacturing',
     'phone_display' => '0104 506 955',
     'phone_tel' => '+254104506955',
+    'director_phone_display' => '254 736 880 309',
+    'director_phone_tel' => '+254736880309',
     'email' => 'info@foodsecuritymillers.com',
     'address' => '10400 Kimathi Rd, Nanyuki, Kenya',
     'address_short' => 'Nanyuki, Kenya',

@@ -8,7 +8,7 @@ $feeds = [
     [
         'id' => 'maize-germ',
         'name' => 'Maize Germ',
-        'image' => 'images/maize-germ.jpeg',
+        'image' => 'images/feed-maize-germ.jpg',
         'intro' => 'Manna Mifugo Maize Germ is an energy-packed livestock feed designed to support weight gain, vitality, and overall productivity across multiple species.',
         'properties' => 'High-energy, palatable, toxin-safe, fiber-rich, easily digestible, and suitable for a wide range of livestock.',
         'benefits' => 'Promotes healthy weight gain, strengthens immunity, supports body maintenance during low-forage periods, and improves overall animal performance.',
@@ -21,7 +21,7 @@ $feeds = [
     [
         'id' => 'dairy-meal',
         'name' => 'Dairy Meal',
-        'image' => 'images/manna-mifugo-pack.jpeg',
+        'image' => 'images/feed-dairy-meal.jpg',
         'intro' => 'Manna Mifugo Dairy Meal is a premium feed formulated to deliver optimal nutrition for dairy cows, promoting higher milk production, strong immunity, and overall herd health. Produced under strict hygiene and quality standards, it guarantees consistent results across all farming conditions.',
         'properties' => 'Energy-rich, protein-balanced, toxin-safe, easily digestible, supports efficient feed intake, enhances body condition, and complements grazing or roughage diets.',
         'benefits' => 'Supports sustained milk yield, strengthens immunity, improves metabolism, enhances reproductive performance, and boosts overall cow health and productivity.',
@@ -34,7 +34,7 @@ $feeds = [
     [
         'id' => 'bran-mix',
         'name' => 'Bran Mix',
-        'image' => 'images/feed-hero.jpg',
+        'image' => 'images/feed-bran-mix.jpg',
         'intro' => 'Manna Mifugo Bran Mix is a balanced feed blend designed to support healthy growth, digestion, and steady performance in livestock.',
         'properties' => 'Fiber-rich, moderate protein, toxin-safe, mineral-enhanced, easily digestible, and versatile for mixed diets.',
         'benefits' => 'Supports digestion, promotes growth, strengthens immunity, improves feed conversion, and maintains overall livestock health.',
@@ -47,7 +47,7 @@ $feeds = [
     [
         'id' => 'layers-mash',
         'name' => 'Layers Mash',
-        'image' => 'images/manna-mifugo-logo.png',
+        'image' => 'images/feed-layers-mash.jpg',
         'intro' => 'Manna Mifugo Layers Mash is a specially formulated feed designed to support healthy growth, strong immunity, and optimal egg production in laying poultry. Produced under strict hygiene and quality standards, it delivers consistent nutrition for productive flocks.',
         'properties' => 'Protein-rich, energy-balanced, toxin-safe, easily digestible, vitamin and mineral fortified, promotes strong bones, and enhances feed conversion efficiency.',
         'benefits' => 'Supports consistent egg production, strengthens immunity, improves calcium and nutrient absorption, promotes healthy feathering, and enhances overall bird vitality.',
@@ -60,7 +60,7 @@ $feeds = [
     [
         'id' => 'sow-weaner',
         'name' => 'Sow and Weaner',
-        'image' => 'images/sow-weaner-clear.png',
+        'image' => 'images/feed-sow-weaner.jpg',
         'intro' => 'Manna Mifugo Sow and Weaner is formulated to meet the nutritional needs of young and reproductive animals, supporting growth, development, and reproductive performance.',
         'properties' => 'High-protein, energy-rich, toxin-safe, easily digestible, and fortified with essential vitamins and minerals.',
         'benefits' => 'Promotes healthy growth in young animals, supports reproductive health in sows, strengthens immunity, and improves overall performance.',
@@ -73,7 +73,7 @@ $feeds = [
     [
         'id' => 'kienyeji',
         'name' => 'Kienyeji Mash',
-        'image' => 'images/manna-mifugo-pack.jpeg',
+        'image' => 'images/feed-kienyeji-mash.jpg',
         'intro' => 'Manna Mifugo Kienyeji Mash is a nutrient-rich feed tailored for small-scale and free-range livestock farming, supporting growth, vitality, and overall productivity.',
         'properties' => 'Nutrient-balanced, toxin-safe, easy to digest, vitamin-fortified, and adapted for traditional feeding systems.',
         'benefits' => 'Enhances growth, strengthens immunity, improves productivity, and supports energy and vitality in small-scale livestock.',
@@ -87,41 +87,73 @@ $feeds = [
 @endphp
 
 @section('content')
-<section class="inner-hero">
-    <img src="{{ asset('images/feed-hero.jpg') }}" alt="Manna Mifugo animal feed" width="1920" height="1072">
-    <div class="wrap">
-        <p class="kicker" style="color:#fec42d;">Afya Bora, Mazao Tele</p>
+<section class="about-hero feed-hero">
+    <div class="about-hero-copy">
         <h1>Manna Mifugo</h1>
         <p>Quality livestock and poultry feed from Nanyuki, packed in 25kg and 70kg bags.</p>
     </div>
+    <img src="{{ asset('images/feed-hero.jpg') }}" alt="Manna Mifugo feed bags in a barn with cattle, chickens, and pigs" width="2560" height="1429" fetchpriority="high">
 </section>
 
-<section class="section">
-    <div class="wrap feed-layout">
-        <div class="feed-tabs" role="tablist" aria-label="Manna Mifugo products">
-            @foreach ($feeds as $index => $feed)
-                <button type="button" role="tab" data-feed-tab="{{ $feed['id'] }}" class="{{ $index === 0 ? 'is-active' : '' }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}">{{ $feed['name'] }}</button>
-            @endforeach
-        </div>
-        <div>
-            @foreach ($feeds as $index => $feed)
-                <article class="feed-panel" data-feed-panel="{{ $feed['id'] }}" @if($index !== 0) hidden @endif>
-                    <img src="{{ asset($feed['image']) }}" alt="{{ $feed['name'] }}" width="902" height="1280">
-                    <h2>{{ $feed['name'] }}</h2>
-                    <p>{{ $feed['intro'] }}</p>
-                    <p class="spec"><strong>Properties</strong>{{ $feed['properties'] }}</p>
-                    <p class="spec"><strong>Nutritional benefits</strong>{{ $feed['benefits'] }}</p>
-                    <p class="spec"><strong>Why Manna Mifugo {{ $feed['name'] }}</strong>{{ $feed['why'] }}</p>
-                    <p class="spec"><strong>Feeding guidelines</strong>{{ $feed['feeding'] }}</p>
-                    <p class="spec"><strong>Suitable for</strong>{{ $feed['suitable'] }}</p>
-                    <p class="spec"><strong>Uses</strong>{{ $feed['uses'] }}</p>
-                    <p class="spec"><strong>Packaging</strong>{{ $feed['pack'] }}</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-gold" href="tel:{{ $site['phone_tel'] }}">Order now</a>
-                        <a class="btn btn-outline" href="{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+<nav class="feed-index" aria-label="Manna Mifugo products">
+    <div class="wrap feed-index-list">
+        @foreach ($feeds as $feed)
+            <a href="#{{ $feed['id'] }}">{{ $feed['name'] }}</a>
+        @endforeach
+    </div>
+</nav>
+
+@foreach ($feeds as $index => $feed)
+    <section class="feed-product {{ $index % 2 === 0 ? 'feed-product-dark' : 'feed-product-light' }}" id="{{ $feed['id'] }}">
+        <div class="wrap feed-product-grid">
+            <img src="{{ asset($feed['image']) }}" alt="Manna Mifugo {{ $feed['name'] }}" width="1280" height="1280" loading="lazy">
+            <div>
+                <h2>{{ $feed['name'] }}</h2>
+                <p>{{ $feed['intro'] }}</p>
+                <div class="feed-spec">
+                    <h3>Properties</h3>
+                    <p>{{ $feed['properties'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Nutritional benefits</h3>
+                    <p>{{ $feed['benefits'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Why Manna Mifugo {{ $feed['name'] }}</h3>
+                    <p>{{ $feed['why'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Feeding guidelines</h3>
+                    <p>{{ $feed['feeding'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Suitable for</h3>
+                    <p>{{ $feed['suitable'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Uses</h3>
+                    <p>{{ $feed['uses'] }}</p>
+                </div>
+                <div class="feed-spec">
+                    <h3>Packaging</h3>
+                    <p>{{ $feed['pack'] }}</p>
+                    <div class="chip-row">
+                        <span class="chip">25kg</span>
+                        <span class="chip">70kg</span>
                     </div>
-                </article>
-            @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+@endforeach
+
+<section class="feed-order">
+    <div class="wrap">
+        <h2>Ready to try Manna Mifugo?</h2>
+        <p>Contact us today to level up on your animal farming. Call {{ $site['phone_display'] }} or WhatsApp us to order.</p>
+        <div class="hero-actions">
+            <a class="btn btn-mill" href="tel:{{ $site['phone_tel'] }}">Order now</a>
+            <a class="btn feed-order-whatsapp" href="{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
         </div>
     </div>
 </section>

@@ -12,8 +12,8 @@
             <div class="products" data-products>
                 <button type="button" data-products-toggle aria-expanded="false" aria-controls="products-menu" @if($productsActive) class="is-active" aria-current="true" @endif>Products <span class="nav-caret" aria-hidden="true"></span></button>
                 <div class="products-menu" id="products-menu" data-products-menu hidden>
-                    <a href="{{ route('maize') }}" data-tone="gold" @if(request()->routeIs('maize')) aria-current="page" @endif>Maize Flour</a>
-                    <a href="{{ route('feeds') }}" data-tone="plain" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
+                    <a href="{{ route('maize') }}" @if(request()->routeIs('maize')) aria-current="page" @endif>Maize Flour</a>
+                    <a href="{{ route('feeds') }}" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
                 </div>
             </div>
             <a href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
@@ -45,8 +45,8 @@
             <a class="menu-link" href="{{ route('about') }}" @if(request()->routeIs('about')) aria-current="page" @endif>About Us</a>
             <button class="menu-link{{ $productsActive ? ' is-active' : '' }}" type="button" data-products-toggle aria-expanded="false" aria-controls="mobile-products" @if($productsActive) aria-current="true" @endif>Products <span class="nav-caret" aria-hidden="true"></span></button>
             <div class="sub" id="mobile-products" data-products-menu hidden>
-                <a href="{{ route('maize') }}" data-tone="gold" @if(request()->routeIs('maize')) aria-current="page" @endif>Maize Flour</a>
-                <a href="{{ route('feeds') }}" data-tone="plain" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
+                <a href="{{ route('maize') }}" @if(request()->routeIs('maize')) aria-current="page" @endif>Maize Flour</a>
+                <a href="{{ route('feeds') }}" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
             </div>
             <a class="menu-link" href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
             <a class="menu-link" href="{{ route('media') }}" @if(request()->routeIs('media')) aria-current="page" @endif>Media Centre</a>

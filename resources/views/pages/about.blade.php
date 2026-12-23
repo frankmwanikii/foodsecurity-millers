@@ -106,11 +106,11 @@
                 <p class="about-leader-role">Managing Director</p>
                 <ul class="about-leader-contacts">
                     <li>
-                        <a href="tel:{{ $site['phone_tel'] }}">
+                        <a href="tel:{{ $site['director_phone_tel'] }}">
                             <span class="icon icon-phone-call" aria-hidden="true"></span>
                             <span class="about-leader-contact">
                                 <span class="about-leader-label">Phone</span>
-                                <span>{{ $site['phone_display'] }}</span>
+                                <span>{{ $site['director_phone_display'] }}</span>
                             </span>
                         </a>
                     </li>
