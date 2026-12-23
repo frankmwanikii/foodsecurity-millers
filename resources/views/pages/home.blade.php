@@ -77,80 +77,64 @@
 
 <section class="section section-white">
     <div class="wrap">
-        <p class="kicker">Why us</p>
-        <h2>Your trusted source of quality flour and animal feed</h2>
-        <div class="why-list">
-            <article class="why-item">
-                <h3>Toxin safe</h3>
-                <p>Our milling process follows strict hygiene and safety standards to ensure every pack of flour is free from harmful contaminants. We use advanced screening and quality control systems to guarantee clean, safe, and healthy products for your family.</p>
-            </article>
-            <article class="why-item">
+        <h2 class="why-title">Why choose Food Security Millers</h2>
+        <div class="why-us">
+            <article class="why-proof">
                 <h3>Certification</h3>
                 <p>Our ISO 22000 and ISO 45001 certifications underscore our dedication to safe, high-quality production. Supported by a modern laboratory and rigorous testing protocols, we ensure every batch meets international food safety and occupational health standards.</p>
+                <div class="badge-row" role="group" aria-label="Certifications and awards" tabindex="0">
+                    <div class="badge-track">
+                        <div class="badge-set">
+                            <img src="{{ asset('images/iso-22000.webp') }}" alt="ISO 22000" width="150" height="150">
+                            <img src="{{ asset('images/iso-45001.webp') }}" alt="ISO 45001" width="150" height="150">
+                            <img src="{{ asset('images/iso-14001.webp') }}" alt="ISO 14001" width="150" height="150">
+                            <img src="{{ asset('images/iso-9001.webp') }}" alt="ISO 9001" width="150" height="150">
+                            <img src="{{ asset('images/superbrand.png') }}" alt="Superbrand" width="262" height="248">
+                        </div>
+                        <div class="badge-set" aria-hidden="true">
+                            <img src="{{ asset('images/iso-22000.webp') }}" alt="" width="150" height="150">
+                            <img src="{{ asset('images/iso-45001.webp') }}" alt="" width="150" height="150">
+                            <img src="{{ asset('images/iso-14001.webp') }}" alt="" width="150" height="150">
+                            <img src="{{ asset('images/iso-9001.webp') }}" alt="" width="150" height="150">
+                            <img src="{{ asset('images/superbrand.png') }}" alt="" width="262" height="248">
+                        </div>
+                    </div>
+                </div>
             </article>
-            <article class="why-item">
-                <h3>Corporate social responsibility</h3>
-                <p>We are committed to uplifting our community through ethical sourcing, farmer support, and sustainable practices. Our CSR efforts focus on creating long-term impact by supporting local livelihoods and promoting environmental responsibility.</p>
-            </article>
-            <article class="why-item">
-                <h3>Nationwide reach</h3>
-                <p>With a strong distribution network across Kenya, Food Security Millers ensures our products are accessible wherever you are. From retail shops to wholesalers, we deliver reliable supply and consistent quality nationwide.</p>
-            </article>
-        </div>
-        <div class="badge-row">
-            <img src="{{ asset('images/iso-22000.webp') }}" alt="ISO 22000" width="150" height="150">
-            <img src="{{ asset('images/iso-45001.webp') }}" alt="ISO 45001" width="150" height="150">
-            <img src="{{ asset('images/iso-14001.webp') }}" alt="ISO 14001" width="150" height="150">
-            <img src="{{ asset('images/iso-9001.webp') }}" alt="ISO 9001" width="150" height="150">
-            <img src="{{ asset('images/superbrand.png') }}" alt="Superbrand" width="262" height="248">
+            <div class="why-rows">
+                <article class="why-row">
+                    <h3>Toxin safe</h3>
+                    <p>Our milling process follows strict hygiene and safety standards to ensure every pack of flour is free from harmful contaminants. We use advanced screening and quality control systems to guarantee clean, safe, and healthy products for your family.</p>
+                </article>
+                <article class="why-row">
+                    <h3>Corporate social responsibility</h3>
+                    <p>We are committed to uplifting our community through ethical sourcing, farmer support, and sustainable practices. Our CSR efforts focus on creating long-term impact by supporting local livelihoods and promoting environmental responsibility.</p>
+                </article>
+                <article class="why-row">
+                    <h3>Nationwide reach</h3>
+                    <p>With a strong distribution network across Kenya, Food Security Millers ensures our products are accessible wherever you are. From retail shops to wholesalers, we deliver reliable supply and consistent quality nationwide.</p>
+                </article>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="section partner-band">
-    <div class="wrap split">
-        <div>
-            <h2>Partner with us</h2>
-            <p>We are always open to building new partnerships. If you would like to collaborate with us, get in touch and we will respond promptly.</p>
-            <a class="btn btn-gold" href="{{ route('partnership') }}">Our Partners</a>
-        </div>
-        <form class="form-grid" method="post" action="{{ route('partnership.store') }}">
-            @csrf
-            <div class="form-grid two">
-                <label>First name
-                    <input name="first_name" value="{{ old('first_name') }}" required>
-                </label>
-                <label>Last name
-                    <input name="last_name" value="{{ old('last_name') }}" required>
-                </label>
-            </div>
-            <label>Email
-                <input type="email" name="email" value="{{ old('email') }}" required>
-            </label>
-            <label>Phone
-                <input name="phone" value="{{ old('phone') }}" required>
-            </label>
-            <label>How to partner
-                <select name="partner_type" required>
-                    <option value="">Choose one</option>
-                    <option value="distribution" @selected(old('partner_type') === 'distribution')>Distribution partner</option>
-                    <option value="supplier" @selected(old('partner_type') === 'supplier')>Supplier partner</option>
-                    <option value="community" @selected(old('partner_type') === 'community')>Community partner</option>
-                    <option value="technology" @selected(old('partner_type') === 'technology')>Technology partner</option>
-                </select>
-            </label>
-            <button class="btn btn-gold" type="submit">Send partnership enquiry</button>
-        </form>
+<section class="partner-cta" aria-labelledby="partner-cta-title">
+    <img src="{{ asset('images/hero.jpg') }}" alt="" width="2560" height="1707" loading="lazy">
+    <div class="wrap">
+        <h2 id="partner-cta-title">Partner with us</h2>
+        <p>We are always open to building new partnerships. If you would like to collaborate with us, get in touch and we will respond promptly.</p>
+        <a class="btn btn-gold btn-arrow" href="{{ route('partnership') }}">Become a partner</a>
     </div>
 </section>
 
 <section class="section">
-    <div class="wrap">
+    <div class="wrap faq-layout">
         <h2>General FAQs</h2>
         <div class="faq-list">
             <article class="faq-item" data-faq>
                 <button type="button" aria-expanded="true">Where is Food Security Millers located?</button>
-                <div data-faq-panel>We are located in Nanyuki Town along Kimathi Rd, a few metres from Quickmart.</div>
+                <div data-faq-panel>We are located in Nanyuki Town along Kimathi Rd, Opp. Hotel 62.</div>
             </article>
             <article class="faq-item" data-faq>
                 <button type="button" aria-expanded="false">How can I contact Food Security Millers?</button>
@@ -172,7 +156,7 @@
     </div>
 </section>
 
-<section class="section section-white">
+<section class="section testimonials">
     <div class="wrap">
         <p class="kicker">Client feedback</p>
         <h2>What customers say</h2>
@@ -183,7 +167,7 @@
             </blockquote>
             <blockquote class="quote">
                 <p>I switched to Manna Gold last year and I have never looked back. The texture is consistent, it cooks evenly, and my family loves the taste. It genuinely feels like a higher-quality flour.</p>
-                <footer>Mary Wanjiku, Nairobi</footer>
+                <footer>Mary Wanjiku, Nyeri</footer>
             </blockquote>
             <blockquote class="quote">
                 <p>As a shop owner, I stock several brands, but Manna products move the fastest. Customers always come back for them because the quality is reliable. It has boosted my sales a lot.</p>
@@ -191,7 +175,7 @@
             </blockquote>
             <blockquote class="quote">
                 <p>Food Security Millers has maintained a standard that is hard to find these days. Whether it is the maize flour or animal feeds, the results are always consistent. Truly dependable products.</p>
-                <footer>Samuel Kiprotich, Eldoret</footer>
+                <footer>Samuel Kiprotich, Timau</footer>
             </blockquote>
         </div>
     </div>
@@ -199,15 +183,19 @@
 
 <section class="section">
     <div class="wrap">
-        <h2>Subscribe to our newsletter</h2>
-        <p>Do not miss our future updates. Subscribe to get the latest news. No spam, we promise.</p>
-        <form class="newsletter" method="post" action="{{ route('newsletter.store') }}">
-            @csrf
-            <label>Email
-                <input type="email" name="email" required placeholder="Your email">
-            </label>
-            <button class="btn btn-green" type="submit">Subscribe</button>
-        </form>
+        <div class="subscribe">
+            <div>
+                <h2>Subscribe to our newsletter</h2>
+                <p>Do not miss our future updates. Subscribe to get the latest news. No spam, we promise.</p>
+            </div>
+            <form class="newsletter" method="post" action="{{ route('newsletter.store') }}">
+                @csrf
+                <label>Email
+                    <input type="email" name="email" required placeholder="Your email">
+                </label>
+                <button class="btn btn-green" type="submit">Subscribe</button>
+            </form>
+        </div>
     </div>
 </section>
 @endsection

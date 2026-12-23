@@ -23,8 +23,11 @@ function setMenu(open) {
     }
 
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menuPanel.hidden = !open;
+    if (open && !menuPanel.open) {
+        menuPanel.showModal();
+    } else if (!open && menuPanel.open) {
+        menuPanel.close();
+    }
     document.body.classList.toggle('menu-open', open);
 }
 
@@ -48,6 +51,16 @@ function scheduleProductsClose() {
 menuToggle?.addEventListener('click', () => {
     setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
 });
+
+qs('[data-menu-close]')?.addEventListener('click', () => setMenu(false));
+menuPanel?.addEventListener('close', () => setMenu(false));
+menuPanel?.addEventListener('click', (event) => {
+    if (event.target === menuPanel) {
+        setMenu(false);
+    }
+});
+window.matchMedia('(min-width: 1100px)').addEventListener('change', () => setMenu(false));
+window.addEventListener('pagehide', () => setMenu(false));
 
 productsToggles.forEach((toggle) => {
     toggle.addEventListener('click', (event) => {
