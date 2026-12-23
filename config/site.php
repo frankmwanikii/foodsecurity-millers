@@ -13,6 +13,7 @@ return [
     'whatsapp' => 'https://wa.me/254742451220',
     'staff_login' => 'https://foodsecuritymillers.com:2096/',
     'powered_by' => 'https://fraittech.co.ke',
+    'hours_short' => 'Mon to Sat, from 9:00am',
     'hours' => [
         'Monday to Friday, 9:00am to 6:00pm',
         'Saturday, 9:00am to 4:00pm',

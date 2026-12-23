@@ -2,18 +2,14 @@
     <div class="wrap footer-grid">
         <div class="footer-brand">
             <img src="{{ asset('images/logo-footer-clear.png') }}?v=3" alt="Food Security Millers" width="1378" height="670">
-            <p>{{ $site['tagline'] }}</p>
-        </div>
-        <div class="footer-group">
-            <button type="button" data-footer-toggle aria-expanded="false" aria-controls="footer-follow">Follow us</button>
-            <div id="footer-follow" data-footer-panel hidden>
-                <div class="social-row">
-                    @foreach ($site['social'] as $social)
-                        <a href="{{ $social['href'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] }}">
-                            <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
-                        </a>
-                    @endforeach
-                </div>
+            <p>{!! str_replace(' and ', '<br>and ', e($site['tagline'])) !!}</p>
+            <p class="footer-follow">Follow us</p>
+            <div class="social-row">
+                @foreach ($site['social'] as $social)
+                    <a href="{{ $social['href'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] }}">
+                        <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
+                    </a>
+                @endforeach
             </div>
         </div>
         <div class="footer-group">
@@ -41,21 +37,20 @@
         <div class="footer-group">
             <button type="button" data-footer-toggle aria-expanded="false" aria-controls="footer-contact">Contact us</button>
             <div id="footer-contact" data-footer-panel hidden>
-                <ul>
-                    <li><a href="tel:{{ $site['phone_tel'] }}">{{ $site['phone_display'] }}</a></li>
-                    <li><a href="mailto:{{ $site['email'] }}">info@<wbr>foodsecuritymillers.com</a></li>
-                    <li>{{ $site['address_short'] }}</li>
+                <ul class="footer-contact">
+                    <li><a href="tel:{{ $site['phone_tel'] }}"><span class="icon icon-phone-call" aria-hidden="true"></span><span>{{ $site['phone_display'] }}</span></a></li>
+                    <li><a href="mailto:{{ $site['email'] }}"><span class="icon icon-footer-email" aria-hidden="true"></span><span>info@<wbr>foodsecuritymillers.com</span></a></li>
+                    <li><span><span class="icon icon-footer-location" aria-hidden="true"></span><span>{{ $site['address_short'] }}</span></span></li>
                 </ul>
             </div>
         </div>
     </div>
     <div class="wrap footer-bottom">
-        <p>Copyright {{ date('Y') }} Food Security Millers. All Rights Reserved.</p>
+        <p>Copyright &copy; {{ date('Y') }} Food Security Millers. All Rights Reserved.</p>
         <p class="footer-legal">
             <a href="{{ route('terms') }}">Terms and conditions</a>
-            <a href="{{ route('privacy') }}">Privacy Policy</a>
-            <a href="{{ $site['staff_login'] }}">Staff Login</a>
-            <a href="{{ $site['powered_by'] }}">powered by fraittech.co.ke</a>
+            <a class="footer-divided" href="{{ route('privacy') }}">Privacy Policy</a>
+            <span class="footer-credit">Designed by <a href="{{ $site['powered_by'] }}">Fraittech</a></span>
         </p>
     </div>
 </footer>

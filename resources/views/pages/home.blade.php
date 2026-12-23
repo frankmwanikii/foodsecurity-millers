@@ -5,62 +5,72 @@
 
 @section('content')
 <section class="hero" data-hero>
-    <img src="{{ asset('images/hero.jpg') }}" alt="Food Security Millers production" width="2560" height="1707" fetchpriority="high">
-    <div class="wrap hero-copy">
-        <p class="kicker" style="color:#fec42d;">Welcome to</p>
-        <h1>Food Security Millers</h1>
-        <p>Leading the way in premium flour and animal feed manufacturing from Nanyuki, Kenya.</p>
-        <div class="hero-actions">
-            <a class="btn btn-gold" href="#brands">Our Brands</a>
-            <a class="btn btn-ghost" href="tel:{{ $site['phone_tel'] }}">Call {{ $site['phone_display'] }}</a>
+    <div class="hero-slides" aria-hidden="true">
+        <img class="hero-slide is-active" src="{{ asset('images/manna-gates.jpg') }}" alt="" width="1920" height="842" fetchpriority="high">
+        <img class="hero-slide" src="{{ asset('images/hero-family.jpg') }}" alt="" width="1219" height="813">
+        <img class="hero-slide" src="{{ asset('images/hero-breakfast.jpg') }}" alt="" width="1594" height="1063">
+    </div>
+    <div class="wrap hero-inner">
+        <div class="hero-copy">
+            <h1>Premium maize flour and animal feed</h1>
+            <p>Food Security Millers makes safe, nutritious and affordable products for households, farmers, shops and partners.</p>
+            <div class="hero-actions">
+                <a class="btn btn-gold btn-arrow" href="{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+                <a class="btn btn-ghost" href="#brands">Our brands</a>
+            </div>
         </div>
+        <a class="hero-card" href="#brands">
+            Manna Premium, Manna Gold<br>and Manna Mifugo
+            <span class="hero-card-logos" aria-hidden="true">
+                @foreach (['premium', 'gold', 'mifugo'] as $brand)
+                    <span><img src="{{ asset('images/manna-'.$brand.($brand === 'mifugo' ? '-mark' : '-logo').'.png') }}" alt="" width="52" height="52"></span>
+                @endforeach
+            </span>
+        </a>
     </div>
 </section>
 
 <section class="section section-white">
-    <div class="wrap split">
+    <div class="wrap about-intro">
         <div>
-            <p class="kicker">Who we are</p>
+            <p class="kicker kicker-dot">Who we are</p>
             <h2>Nourishing families with trusted quality</h2>
-            <p class="lead">Food Security Millers Ltd is a maize flour and animal feed manufacturer based in Nanyuki, Kenya. We are committed to producing safe, nutritious, and affordable products through careful grain sourcing and modern milling practices.</p>
-            <p>Our focus on quality, safety, and transparency drives everything we do. With strong community partnerships, we work to support a healthier and more food-secure Kenya.</p>
-            <a class="text-link" href="{{ route('about') }}">Read our story</a>
+            <p>Food Security Millers Ltd is a maize flour and animal feed manufacturer based in Nanyuki, Kenya. We are committed to producing safe, nutritious, and affordable products through careful grain sourcing and modern milling practices.</p>
+            <a class="btn btn-mill btn-arrow" href="{{ route('about') }}">Read our story</a>
         </div>
-        <div class="photo-frame">
-            <img src="{{ asset('images/maize.jpg') }}" alt="Maize grain used for milling" width="1000" height="668">
+        <div class="about-media">
+            <img src="{{ asset('images/about-family.jpg') }}" alt="A family sharing a meal of ugali on a veranda, with a pack of Manna flour on the table" width="1500" height="1000">
         </div>
     </div>
 </section>
 
 <section class="section" id="brands">
     <div class="wrap">
-        <p class="kicker">Our brands</p>
-        <h2>Quality you recognize, brands you trust</h2>
-        <div class="brand-rail">
-            <article class="brand-item">
-                <img class="pack" src="{{ asset('images/manna-premium-pack-clear.png') }}" alt="Manna Premium maize flour pack" width="902" height="1280">
-                <div>
-                    <h3>Manna Premium</h3>
-                    <p>Crafted from the finest grains sourced locally, Manna Premium flour guarantees freshness, nutrition, and a taste that your family will love.</p>
-                    <a class="text-link" href="{{ route('maize') }}#manna-premium">View maize flour</a>
-                </div>
-            </article>
-            <article class="brand-item">
-                <img class="pack" src="{{ asset('images/manna-gold-pack-clear.png') }}" alt="Manna Gold maize flour pack" width="902" height="1280">
-                <div>
-                    <h3>Manna Gold</h3>
-                    <p>Bring golden quality to your kitchen. Manna Gold ensures soft, smooth ugali and consistent performance for all your recipes.</p>
-                    <a class="text-link" href="{{ route('maize') }}#manna-gold">View maize flour</a>
-                </div>
-            </article>
-            <article class="brand-item">
-                <img class="pack" src="{{ asset('images/manna-mifugo-pack.jpeg') }}" alt="Manna Mifugo animal feed pack" width="1280" height="767">
-                <div>
-                    <h3>Manna Mifugo</h3>
-                    <p>Made from carefully selected ingredients, Manna Mifugo ensures your livestock receive wholesome nutrition every day.</p>
-                    <a class="text-link" href="{{ route('feeds') }}">View animal feeds</a>
-                </div>
-            </article>
+        <div class="brands-head">
+            <div>
+                <h2>Quality you recognize, brands you trust</h2>
+            </div>
+        </div>
+        <div class="brand-cards">
+            @foreach ([
+                ['name' => 'Manna Gold', 'slug' => 'gold', 'pack' => 'manna-gold-pack-clear.png', 'alt' => 'Manna Gold maize flour pack', 'href' => route('maize').'#manna-gold', 'link' => 'View Manna Gold maize flour', 'text' => 'Bring golden quality to your kitchen. Manna Gold ensures soft, smooth ugali and consistent performance for all your recipes.'],
+                ['name' => 'Manna Premium', 'slug' => 'premium', 'pack' => 'manna-premium-pack-clear.png', 'alt' => 'Manna Premium maize flour pack', 'href' => route('maize').'#manna-premium', 'link' => 'View Manna Premium maize flour', 'text' => 'Crafted from the finest grains sourced locally, Manna Premium flour guarantees freshness, nutrition, and a taste that your family will love.'],
+                ['name' => 'Manna Mifugo', 'slug' => 'mifugo', 'pack' => 'manna-mifugo-pack.jpeg', 'alt' => 'Manna Mifugo animal feed range', 'href' => route('feeds'), 'link' => 'View Manna Mifugo animal feeds', 'text' => 'Made from carefully selected ingredients, Manna Mifugo ensures your livestock receive wholesome nutrition every day.'],
+            ] as $brand)
+                <article class="brand-card">
+                    <div class="brand-card-media brand-card-media-{{ $brand['slug'] }}">
+                        <img src="{{ asset('images/'.$brand['pack']) }}" alt="{{ $brand['alt'] }}" loading="lazy">
+                    </div>
+                    <div class="brand-card-body">
+                        <span class="brand-card-logo">
+                            <img src="{{ asset('images/manna-'.$brand['slug'].($brand['slug'] === 'mifugo' ? '-mark' : '-logo').'.png') }}" alt="" width="96" height="96">
+                        </span>
+                        <h3>{{ $brand['name'] }}</h3>
+                        <p>{{ $brand['text'] }}</p>
+                        <a class="card-arrow" href="{{ $brand['href'] }}" aria-label="{{ $brand['link'] }}"></a>
+                    </div>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>

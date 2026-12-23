@@ -18,7 +18,7 @@ Locked from the live site. Do not invent a new palette.
 | paper | `#FFFFFF` | Header, cards, forms |
 | ground | `#F8F6F4` | Page background |
 
-Gold is the accent. Use it for the partner CTA, active Home, and order actions. Do not wash every section in gold.
+Gold is the accent. Use it for active Home and order actions. Do not wash every section in gold.
 
 ## Type
 
@@ -39,7 +39,10 @@ Navbar items stay exactly:
 - Partnership
 - Media Centre
 - Contact Us
-- Gold Our Partners button
+- Phone number with opening hours (wide screens and the phone menu)
+- Dark green Our Partners button with a round arrow
+
+The navbar is a floating white rounded bar that sits over the home hero.
 
 Home is gold when active. Other nav items stay brand green. Products dropdown: Maize Flour is the gold row on hover or active. Animal Feeds is white with green text.
 
@@ -47,7 +50,7 @@ Footer on phone is an accordion: Follow us, Quick links, Our Brands, Contact us.
 
 ## Pages
 
-Home is a mill landing: photo hero, who we are, real pack shots, why choose us with real badges, partnership form, FAQs, real testimonials.
+Home is a mill landing: photo slider hero (three slides, no arrows or dots), who we are, real pack shots, why choose us with real badges, partnership form, FAQs, real testimonials.
 
 Maize Flour and Animal Feeds are catalog pages with pack photography, properties, nutrition, uses, and pack sizes. They are not reused card grids.
 
