@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foodsecurity.fraittech.co.ke/sitemap.xml
