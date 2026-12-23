@@ -9,7 +9,7 @@
         <h1>About Us</h1>
         <p>A proudly Kenyan milling and feed manufacturing company in Nanyuki.</p>
     </div>
-    <img src="{{ asset('images/media-1.jpg') }}" alt="People holding Manna flour beside the Manna promotion truck" width="1440" height="808" fetchpriority="high">
+    <img src="{{ asset('images/about-maize.jpg') }}" alt="Close view of maize plants growing in a field" width="2000" height="1336" fetchpriority="high">
 </section>
 
 <section class="about-who">
@@ -87,26 +87,51 @@
         <h2>Our values</h2>
         <p>Our work is guided by four core principles:</p>
         <div class="values">
-            <div class="value"><strong>Integrity.</strong> We do the right thing, even when no one is watching.</div>
-            <div class="value"><strong>Quality.</strong> No shortcuts, no compromises, only dependable products.</div>
-            <div class="value"><strong>Community impact.</strong> We uplift local farmers, families and youth.</div>
-            <div class="value"><strong>Sustainability.</strong> Efficient processes, reduced waste, and respectful sourcing.</div>
+            <div class="value"><span class="value-head"><span class="icon icon-check-circle" aria-hidden="true"></span><strong>Integrity.</strong></span> We do the right thing, even when no one is watching.</div>
+            <div class="value"><span class="value-head"><span class="icon icon-check-circle" aria-hidden="true"></span><strong>Quality.</strong></span> No shortcuts, no compromises, only dependable products.</div>
+            <div class="value"><span class="value-head"><span class="icon icon-check-circle" aria-hidden="true"></span><strong>Community impact.</strong></span> We uplift local farmers, families and youth.</div>
+            <div class="value"><span class="value-head"><span class="icon icon-check-circle" aria-hidden="true"></span><strong>Sustainability.</strong></span> Efficient processes, reduced waste, and respectful sourcing.</div>
         </div>
     </div>
 </section>
 
-<section class="section section-white">
+<section class="section section-white about-leadership">
     <div class="wrap">
         <p class="kicker">Leadership</p>
         <h2>Meet our leadership</h2>
-        <article class="leader about-leader">
-            <img src="{{ asset('images/sam-wangombe.jpg') }}" alt="Samuel W. Gitonga, Managing Director" width="1366" height="2048">
-            <div>
+        <article class="about-leader">
+            <img src="{{ asset('images/sam-wangombe.jpg') }}" alt="Samuel W. Gitonga, Managing Director" width="1366" height="2048" loading="lazy">
+            <div class="about-leader-body">
                 <h3>Samuel W. Gitonga</h3>
-                <p>Managing Director</p>
-                <p><a href="tel:{{ $site['phone_tel'] }}"><span class="icon icon-phone-call" aria-hidden="true"></span>{{ $site['phone_display'] }}</a></p>
-                <p><a href="mailto:{{ $site['email'] }}"><span class="icon icon-footer-email" aria-hidden="true"></span>{{ $site['email'] }}</a></p>
-                <p><a href="https://www.facebook.com/samuel.w.gitonga" target="_blank" rel="noopener noreferrer"><span class="icon icon-facebook" aria-hidden="true"></span>Facebook</a></p>
+                <p class="about-leader-role">Managing Director</p>
+                <ul class="about-leader-contacts">
+                    <li>
+                        <a href="tel:{{ $site['phone_tel'] }}">
+                            <span class="icon icon-phone-call" aria-hidden="true"></span>
+                            <span class="about-leader-contact">
+                                <span class="about-leader-label">Phone</span>
+                                <span>{{ $site['phone_display'] }}</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:{{ $site['email'] }}">
+                            <span class="icon icon-footer-email" aria-hidden="true"></span>
+                            <span class="about-leader-contact">
+                                <span class="about-leader-label">Email</span>
+                                <span>{{ $site['email'] }}</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/samuel.w.gitonga" target="_blank" rel="noopener noreferrer">
+                            <span class="icon icon-facebook" aria-hidden="true"></span>
+                            <span class="about-leader-contact">
+                                <span>Facebook</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </article>
     </div>
