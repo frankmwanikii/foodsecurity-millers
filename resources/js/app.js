@@ -188,3 +188,304 @@ if (!reducedMotion) {
 window.addEventListener('scroll', () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 8);
 }, { passive: true });
+
+const partnerForm = qs('[data-partner-form]');
+
+if (partnerForm) {
+    const countyField = qs('#county', partnerForm);
+    const wardField = qs('#ward', partnerForm);
+    const locationData = qs('#kenya-locations', partnerForm);
+
+    function fillPartnerAreas(keepValue) {
+        if (!countyField || !wardField || !locationData) {
+            return;
+        }
+
+        const locations = JSON.parse(locationData.textContent);
+        const county = countyField.value;
+        const previous = keepValue ? wardField.value : '';
+        const constituencies = locations[county] || {};
+
+        wardField.innerHTML = '';
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = county ? 'Choose an area' : 'Choose a county first';
+        wardField.append(placeholder);
+
+        Object.entries(constituencies).forEach(([constituency, wards]) => {
+            const group = document.createElement('optgroup');
+            group.label = constituency;
+            wards.forEach((ward) => {
+                const option = document.createElement('option');
+                option.value = constituency + '|' + ward;
+                option.textContent = ward;
+                group.append(option);
+            });
+            wardField.append(group);
+        });
+
+        wardField.disabled = county === '';
+        wardField.value = previous && [...wardField.options].some((option) => option.value === previous) ? previous : '';
+    }
+
+    if (countyField && wardField) {
+        fillPartnerAreas(true);
+        countyField.addEventListener('change', () => {
+            fillPartnerAreas(false);
+            if (wardField.dataset.touched === 'true') {
+                validatePartnerField(wardField);
+            }
+        });
+    }
+
+    const partnerFields = qsa('input, select, textarea', partnerForm).filter((field) => field.name !== 'g-recaptcha-response');
+
+    function partnerFieldError(field) {
+        const value = field.value.trim();
+
+        if (field.required && value === '') {
+            if (field.name === 'partner_type') {
+                return 'Choose how you want to partner.';
+            }
+
+            if (field.name === 'county') {
+                return 'Choose your county.';
+            }
+
+            if (field.name === 'ward') {
+                return 'Choose your area.';
+            }
+
+            return 'This field is required.';
+        }
+
+        if (field.name === 'email' && value !== '' && !field.validity.valid) {
+            return 'Enter a valid email address.';
+        }
+
+        if (field.maxLength > 0 && field.value.length > field.maxLength) {
+            return 'This field is too long.';
+        }
+
+        return '';
+    }
+
+    function setPartnerFieldState(field, message) {
+        const error = document.getElementById(field.id + '_error');
+
+        if (message) {
+            field.setAttribute('aria-invalid', 'true');
+            field.setAttribute('aria-describedby', field.id + '_error');
+            if (error) {
+                error.classList.remove('is-empty');
+                error.textContent = message;
+            }
+            return;
+        }
+
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        if (error) {
+            error.classList.add('is-empty');
+            error.textContent = '';
+        }
+    }
+
+    function validatePartnerField(field) {
+        const message = partnerFieldError(field);
+        setPartnerFieldState(field, message);
+        return message === '';
+    }
+
+    partnerFields.forEach((field) => {
+        const markTouchedAndValidate = () => {
+            field.dataset.touched = 'true';
+            validatePartnerField(field);
+        };
+
+        field.addEventListener('input', markTouchedAndValidate);
+        field.addEventListener('change', markTouchedAndValidate);
+        field.addEventListener('blur', markTouchedAndValidate);
+    });
+
+    partnerForm.addEventListener('submit', (event) => {
+        let firstInvalid = null;
+
+        partnerFields.forEach((field) => {
+            field.dataset.touched = 'true';
+            if (!validatePartnerField(field) && !firstInvalid) {
+                firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) {
+            event.preventDefault();
+            firstInvalid.focus();
+        }
+    });
+}
+
+const galleryTools = qs('[data-gallery-tools]');
+
+if (galleryTools) {
+    const sortField = qs('select[name="sort"]', galleryTools);
+
+    sortField?.addEventListener('change', () => {
+        galleryTools.requestSubmit();
+    });
+}
+
+const photoBoard = qs('.media-gallery.gallery-board');
+
+const layoutPhotoBoard = () => {
+    if (!photoBoard || photoBoard.classList.contains('gallery-mosaic')) {
+        return;
+    }
+
+    const pins = qsa('.gallery-pin', photoBoard);
+
+    if (pins.length === 0) {
+        return;
+    }
+
+    const width = photoBoard.clientWidth;
+    const cols = width >= 1100 ? 4 : width >= 768 ? 3 : 2;
+    const gap = width >= 768 ? 14 : 11;
+    const colWidth = (width - gap * (cols - 1)) / cols;
+    const heights = Array(cols).fill(0);
+
+    photoBoard.classList.add('is-masonry');
+
+    pins.forEach((pin) => {
+        pin.style.width = `${colWidth}px`;
+        const col = heights.indexOf(Math.min(...heights));
+        pin.style.left = `${col * (colWidth + gap)}px`;
+        pin.style.top = `${heights[col]}px`;
+        heights[col] += pin.offsetHeight + gap;
+    });
+
+    photoBoard.style.height = `${Math.max(0, ...heights) - gap}px`;
+};
+
+if (photoBoard) {
+    qsa('img', photoBoard).forEach((img) => {
+        if (!img.complete) {
+            img.addEventListener('load', layoutPhotoBoard);
+        }
+    });
+    window.addEventListener('resize', layoutPhotoBoard);
+    layoutPhotoBoard();
+}
+
+const galleryRoot = qs('.media-gallery');
+const galleryPages = qs('.gallery-pages');
+const galleryMobileQuery = window.matchMedia('(max-width: 767px)');
+
+const layoutMediaGallery = () => {
+    if (!galleryRoot || !galleryRoot.classList.contains('gallery-mosaic')) {
+        return;
+    }
+
+    const tiles = qsa('.gallery-tile', galleryRoot);
+    const mobile = galleryMobileQuery.matches;
+    const perPage = mobile ? 8 : 7;
+    const lastPage = Math.max(1, Math.ceil(tiles.length / perPage));
+    const params = new URLSearchParams(window.location.search);
+    let page = Math.max(1, Number(params.get('page') || 1));
+
+    if (page > lastPage) {
+        page = lastPage;
+    }
+
+    const start = (page - 1) * perPage;
+    const end = start + perPage;
+    const pageCount = Math.min(end, tiles.length) - start;
+
+    tiles.forEach((tile, index) => {
+        const visible = index >= start && index < end;
+        tile.hidden = !visible;
+        tile.classList.toggle('gallery-tile-span', !mobile && visible && (index === start || (pageCount === 7 && index === start + 6)));
+    });
+
+    if (!galleryPages) {
+        return;
+    }
+
+    galleryPages.hidden = lastPage < 2;
+
+    const current = qs('[aria-current="page"]', galleryPages);
+    if (current) {
+        current.textContent = String(page);
+    }
+};
+
+if (galleryRoot) {
+    layoutMediaGallery();
+    galleryMobileQuery.addEventListener('change', layoutMediaGallery);
+}
+
+const lightbox = qs('[data-lightbox]');
+const galleryData = qs('#gallery-photos');
+
+if (galleryRoot && lightbox && galleryData) {
+    const photos = JSON.parse(galleryData.textContent || '[]');
+    const lightboxImage = qs('[data-lightbox-image]', lightbox);
+    const lightboxCount = qs('[data-lightbox-count]', lightbox);
+    const closeButton = qs('[data-lightbox-close]', lightbox);
+    let currentIndex = 0;
+    let opener = null;
+
+    const showPhoto = (index) => {
+        currentIndex = (index + photos.length) % photos.length;
+        const photo = photos[currentIndex];
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.alt;
+        lightboxImage.width = photo.width;
+        lightboxImage.height = photo.height;
+        lightboxCount.textContent = `${currentIndex + 1} of ${photos.length}`;
+    };
+
+    galleryRoot.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-gallery-open]');
+        if (!link || photos.length === 0) {
+            return;
+        }
+
+        event.preventDefault();
+        opener = link;
+        showPhoto(Number(link.dataset.galleryIndex || 0));
+        lightbox.showModal();
+        closeButton.focus();
+    });
+
+    qs('[data-lightbox-close]', lightbox).addEventListener('click', () => lightbox.close());
+    qs('[data-lightbox-prev]', lightbox).addEventListener('click', () => showPhoto(currentIndex - 1));
+    qs('[data-lightbox-next]', lightbox).addEventListener('click', () => showPhoto(currentIndex + 1));
+
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            lightbox.close();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showPhoto(currentIndex - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showPhoto(currentIndex + 1);
+        }
+    });
+
+    lightbox.addEventListener('close', () => {
+        opener?.focus();
+    });
+}

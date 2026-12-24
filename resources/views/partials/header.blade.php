@@ -16,7 +16,6 @@
                     <a href="{{ route('feeds') }}" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
                 </div>
             </div>
-            <a href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
             <a href="{{ route('media') }}" @if(request()->routeIs('media')) aria-current="page" @endif>Media Centre</a>
             <a href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
         </nav>
@@ -25,7 +24,7 @@
                 <span class="icon icon-phone-call" aria-hidden="true"></span>
                 <span><strong>{{ $site['phone_display'] }}</strong><small>{{ $site['hours_short'] }}</small></span>
             </a>
-            <a class="btn btn-mill btn-arrow" href="{{ route('partnership') }}">Our Partners</a>
+            <a class="btn btn-mill btn-arrow" href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
             <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
                 <span class="icon icon-menu" aria-hidden="true"></span>
             </button>
@@ -48,14 +47,13 @@
                 <a href="{{ route('maize') }}" @if(request()->routeIs('maize')) aria-current="page" @endif>Maize Flour</a>
                 <a href="{{ route('feeds') }}" @if(request()->routeIs('feeds')) aria-current="page" @endif>Animal Feeds</a>
             </div>
-            <a class="menu-link" href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
             <a class="menu-link" href="{{ route('media') }}" @if(request()->routeIs('media')) aria-current="page" @endif>Media Centre</a>
             <a class="menu-link" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
             <a class="nav-phone" href="tel:{{ $site['phone_tel'] }}">
                 <span class="icon icon-phone-call" aria-hidden="true"></span>
                 <span><strong>{{ $site['phone_display'] }}</strong><small>{{ $site['hours_short'] }}</small></span>
             </a>
-            <a class="btn btn-mill btn-arrow" href="{{ route('partnership') }}">Our Partners</a>
+            <a class="btn btn-mill btn-arrow" href="{{ route('partnership') }}" @if(request()->routeIs('partnership')) aria-current="page" @endif>Partnership</a>
         </div>
     </dialog>
 </header>

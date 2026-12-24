@@ -9,7 +9,7 @@
         <h1>About Us</h1>
         <p>A proudly Kenyan milling and feed manufacturing company in Nanyuki.</p>
     </div>
-    <img src="{{ asset('images/about-maize.jpg') }}" alt="Close view of maize plants growing in a field" width="2000" height="1336" fetchpriority="high">
+    <img src="{{ asset('images/about-manna-hero.jpg') }}" alt="Manna Gold maize flour pack in a field below a snow peak, with the words Hii ni ya home" width="1024" height="683" fetchpriority="high">
 </section>
 
 <section class="about-who">

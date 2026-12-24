@@ -6,9 +6,15 @@
             <p class="footer-follow">Follow us</p>
             <div class="social-row">
                 @foreach ($site['social'] as $social)
-                    <a href="{{ $social['href'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] }}">
-                        <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
-                    </a>
+                    @if ($social['href'] !== '')
+                        <a href="{{ $social['href'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] }}">
+                            <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
+                        </a>
+                    @else
+                        <span class="social-pending" role="img" aria-label="{{ $social['name'] }}">
+                            <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
+                        </span>
+                    @endif
                 @endforeach
             </div>
         </div>
@@ -42,6 +48,21 @@
                     <li><a href="mailto:{{ $site['email'] }}"><span class="icon icon-footer-email" aria-hidden="true"></span><span>info@<wbr>foodsecuritymillers.com</span></a></li>
                     <li><span><span class="icon icon-footer-location" aria-hidden="true"></span><span>{{ $site['address_short'] }}</span></span></li>
                 </ul>
+            </div>
+        </div>
+        <div class="footer-social">
+            <div class="social-row">
+                @foreach ($site['social'] as $social)
+                    @if ($social['href'] !== '')
+                        <a href="{{ $social['href'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] }}">
+                            <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
+                        </a>
+                    @else
+                        <span class="social-pending" role="img" aria-label="{{ $social['name'] }}">
+                            <span class="icon icon-{{ $social['icon'] }}" aria-hidden="true"></span>
+                        </span>
+                    @endif
+                @endforeach
             </div>
         </div>
     </div>

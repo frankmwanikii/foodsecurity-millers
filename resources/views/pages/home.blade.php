@@ -9,6 +9,7 @@
         <img class="hero-slide is-active" src="{{ asset('images/manna-gates.jpg') }}" alt="" width="1920" height="842" fetchpriority="high">
         <img class="hero-slide" src="{{ asset('images/hero-family.jpg') }}" alt="" width="1219" height="813">
         <img class="hero-slide" src="{{ asset('images/hero-breakfast.jpg') }}" alt="" width="1594" height="1063">
+        <img class="hero-slide" src="{{ asset('images/contact-manna-hero.jpg') }}" alt="" width="1024" height="576">
     </div>
     <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -103,15 +104,15 @@
             </article>
             <div class="why-rows">
                 <article class="why-row">
-                    <h3>Toxin safe</h3>
+                    <h3><span class="icon icon-check-circle" aria-hidden="true"></span>Toxin safe</h3>
                     <p>Our milling process follows strict hygiene and safety standards to ensure every pack of flour is free from harmful contaminants. We use advanced screening and quality control systems to guarantee clean, safe, and healthy products for your family.</p>
                 </article>
                 <article class="why-row">
-                    <h3>Corporate social responsibility</h3>
+                    <h3><span class="icon icon-check-circle" aria-hidden="true"></span>Corporate social responsibility</h3>
                     <p>We are committed to uplifting our community through ethical sourcing, farmer support, and sustainable practices. Our CSR efforts focus on creating long-term impact by supporting local livelihoods and promoting environmental responsibility.</p>
                 </article>
                 <article class="why-row">
-                    <h3>Nationwide reach</h3>
+                    <h3><span class="icon icon-check-circle" aria-hidden="true"></span>Nationwide reach</h3>
                     <p>With a strong distribution network across Kenya, Food Security Millers ensures our products are accessible wherever you are. From retail shops to wholesalers, we deliver reliable supply and consistent quality nationwide.</p>
                 </article>
             </div>
@@ -194,6 +195,7 @@
                     <input type="email" name="email" required placeholder="Your email">
                 </label>
                 <button class="btn btn-green" type="submit">Subscribe</button>
+                <x-recaptcha />
             </form>
         </div>
     </div>

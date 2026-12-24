@@ -11,7 +11,7 @@ return [
     'email' => 'info@foodsecuritymillers.com',
     'address' => '10400 Kimathi Rd, Nanyuki, Kenya',
     'address_short' => 'Nanyuki, Kenya',
-    'location_note' => 'Nanyuki Town along Kimathi Rd, a few metres from Quickmart',
+    'location_note' => 'Nanyuki Town along Kimathi Rd, opp hotel 62',
     'whatsapp' => 'https://wa.me/254742451220',
     'staff_login' => 'https://foodsecuritymillers.com:2096/',
     'powered_by' => 'https://fraittech.co.ke',
@@ -31,6 +31,16 @@ return [
             'name' => 'Instagram',
             'href' => 'https://www.instagram.com/foodsecuritymillers/',
             'icon' => 'instagram',
+        ],
+        [
+            'name' => 'TikTok',
+            'href' => '',
+            'icon' => 'tiktok',
+        ],
+        [
+            'name' => 'YouTube',
+            'href' => '',
+            'icon' => 'youtube',
         ],
     ],
     'nav' => [

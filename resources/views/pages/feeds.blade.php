@@ -107,39 +107,43 @@ $feeds = [
     <section class="feed-product {{ $index % 2 === 0 ? 'feed-product-dark' : 'feed-product-light' }}" id="{{ $feed['id'] }}">
         <div class="wrap feed-product-grid">
             <img src="{{ asset($feed['image']) }}" alt="Manna Mifugo {{ $feed['name'] }}" width="1280" height="1280" loading="lazy">
-            <div>
-                <h2>{{ $feed['name'] }}</h2>
-                <p>{{ $feed['intro'] }}</p>
-                <div class="feed-spec">
-                    <h3>Properties</h3>
-                    <p>{{ $feed['properties'] }}</p>
+            <div class="feed-product-copy">
+                <div class="feed-product-head">
+                    <h2>{{ $feed['name'] }}</h2>
+                    <p>{{ $feed['intro'] }}</p>
                 </div>
-                <div class="feed-spec">
-                    <h3>Nutritional benefits</h3>
-                    <p>{{ $feed['benefits'] }}</p>
-                </div>
-                <div class="feed-spec">
-                    <h3>Why Manna Mifugo {{ $feed['name'] }}</h3>
-                    <p>{{ $feed['why'] }}</p>
-                </div>
-                <div class="feed-spec">
-                    <h3>Feeding guidelines</h3>
-                    <p>{{ $feed['feeding'] }}</p>
-                </div>
-                <div class="feed-spec">
-                    <h3>Suitable for</h3>
-                    <p>{{ $feed['suitable'] }}</p>
-                </div>
-                <div class="feed-spec">
-                    <h3>Uses</h3>
-                    <p>{{ $feed['uses'] }}</p>
-                </div>
-                <div class="feed-spec">
-                    <h3>Packaging</h3>
-                    <p>{{ $feed['pack'] }}</p>
-                    <div class="chip-row">
-                        <span class="chip">25kg</span>
-                        <span class="chip">70kg</span>
+                <div class="feed-product-specs">
+                    <div class="feed-spec">
+                        <h3>Properties</h3>
+                        <p>{{ $feed['properties'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Nutritional benefits</h3>
+                        <p>{{ $feed['benefits'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Why Manna Mifugo {{ $feed['name'] }}</h3>
+                        <p>{{ $feed['why'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Feeding guidelines</h3>
+                        <p>{{ $feed['feeding'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Suitable for</h3>
+                        <p>{{ $feed['suitable'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Uses</h3>
+                        <p>{{ $feed['uses'] }}</p>
+                    </div>
+                    <div class="feed-spec">
+                        <h3>Packaging</h3>
+                        <p>{{ $feed['pack'] }}</p>
+                        <div class="chip-row">
+                            <span class="chip">25kg</span>
+                            <span class="chip">70kg</span>
+                        </div>
                     </div>
                 </div>
             </div>
