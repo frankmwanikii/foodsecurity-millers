@@ -22,8 +22,12 @@ class EnquiryMailTest extends TestCase
         $mailable->assertSeeInHtml('#E3A81E', false);
         $mailable->assertSeeInHtml('10400 Kimathi Rd, Nanyuki, Kenya');
         $mailable->assertSeeInHtml('0104 506 955');
+        $mailable->assertSeeInHtml('Kind regards,');
+        $mailable->assertSeeInHtml('Food Security Millers team');
         $mailable->assertSeeInText('Please call me about an order.');
         $mailable->assertSeeInText('amina@example.com');
+        $mailable->assertSeeInText('Kind regards,');
+        $mailable->assertSeeInText('Food Security Millers team');
     }
 
     public function test_contact_confirmation_mail_repeats_the_message_for_the_sender(): void
@@ -36,7 +40,11 @@ class EnquiryMailTest extends TestCase
         $mailable->assertSeeInHtml('We have your message and will reply shortly.');
         $mailable->assertSeeInHtml('Please call me about an order.');
         $mailable->assertSeeInHtml('images/logo-footer-clear.png', false);
+        $mailable->assertSeeInHtml('Kind regards,');
+        $mailable->assertSeeInHtml('Food Security Millers team');
         $mailable->assertSeeInText('We have your message and will reply shortly.');
+        $mailable->assertSeeInText('Kind regards,');
+        $mailable->assertSeeInText('Food Security Millers team');
     }
 
     public function test_partnership_mails_include_partner_type_and_place(): void

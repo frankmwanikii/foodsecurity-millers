@@ -1011,6 +1011,11 @@ p {
     font-size: 1.12rem;
 }
 
+.partner-cta .hero-actions {
+    justify-content: center;
+    margin-top: 0;
+}
+
 @media (min-width: 1024px) {
     .partner-cta {
         padding: 7rem 0;
@@ -2859,27 +2864,6 @@ button:focus-visible {
     color: #fff;
 }
 
-.feed-order {
-    background: var(--gold);
-    color: var(--mill);
-    padding: 2.6rem 0 2.8rem;
-}
-
-.feed-order h2,
-.feed-order p {
-    color: var(--mill);
-}
-
-.feed-order p {
-    max-width: 36rem;
-}
-
-.feed-order-whatsapp {
-    background: transparent;
-    color: var(--mill);
-    box-shadow: inset 0 0 0 1.5px var(--mill);
-}
-
 @media (min-width: 768px) {
     .feed-index-list {
         flex-wrap: wrap;
@@ -2927,10 +2911,6 @@ button:focus-visible {
         grid-template-areas:
             "head head"
             "specs poster";
-    }
-
-    .feed-order {
-        padding: 3.4rem 0 3.6rem;
     }
 }
 
@@ -3214,7 +3194,7 @@ button:focus-visible {
 
     .partner-form .btn {
         width: auto;
-        justify-self: start;
+        justify-self: end;
         padding-inline: 1.4rem;
     }
 }
@@ -3898,7 +3878,7 @@ button:focus-visible {
 
     .contact-form .btn {
         width: auto;
-        justify-self: start;
+        justify-self: end;
         padding-inline: 1.4rem;
     }
 }

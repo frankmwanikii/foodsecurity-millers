@@ -151,13 +151,14 @@ $feeds = [
     </section>
 @endforeach
 
-<section class="feed-order">
+<section class="partner-cta">
+    <img src="{{ asset('images/hero.jpg') }}" alt="" width="2560" height="1707" loading="lazy">
     <div class="wrap">
         <h2>Ready to try Manna Mifugo?</h2>
         <p>Contact us today to level up on your animal farming. Call {{ $site['phone_display'] }} or WhatsApp us to order.</p>
         <div class="hero-actions">
-            <a class="btn btn-mill" href="tel:{{ $site['phone_tel'] }}">Order now</a>
-            <a class="btn feed-order-whatsapp" href="{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+            <a class="btn btn-gold btn-arrow" href="tel:{{ $site['phone_tel'] }}">Order now</a>
+            <a class="btn btn-ghost" href="{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
         </div>
     </div>
 </section>
