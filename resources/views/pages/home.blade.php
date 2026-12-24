@@ -192,8 +192,9 @@
             <form class="newsletter" method="post" action="{{ route('newsletter.store') }}">
                 @csrf
                 <label>Email
-                    <input type="email" name="email" required placeholder="Your email">
+                    <input id="newsletter_email" type="email" name="email" required placeholder="Your email" aria-describedby="newsletter_email_error">
                 </label>
+                <p id="newsletter_email_error" class="field-error is-empty"></p>
                 <button class="btn btn-green" type="submit">Subscribe</button>
                 <x-recaptcha />
             </form>

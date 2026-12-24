@@ -3125,6 +3125,84 @@ button:focus-visible {
     grid-column: 1 / -1;
 }
 
+.newsletter .field-error {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.newsletter .field-error.is-empty {
+    display: none;
+}
+
+.toast {
+    position: fixed;
+    right: auto;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 60;
+    display: grid;
+    gap: 0.65rem;
+    width: min(24rem, calc(100% - 5.8rem));
+    margin: 0;
+    padding: 0.9rem 1rem 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--mill);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(39, 73, 35, 0.22);
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+.toast-row {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.toast p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.toast-close {
+    flex: 0 0 auto;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: -0.45rem -0.45rem 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.toast-progress {
+    display: block;
+    height: 0.28rem;
+    margin: 0 -1rem;
+    background: var(--gold);
+    transform: scaleX(1);
+    transform-origin: right center;
+    animation: toast-decrease 5s linear forwards;
+}
+
+@keyframes toast-decrease {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
 @media (min-width: 640px) {
     .partner-form {
         padding: 1.6rem;

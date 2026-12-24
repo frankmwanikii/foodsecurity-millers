@@ -489,3 +489,156 @@ if (galleryRoot && lightbox && galleryData) {
         opener?.focus();
     });
 }
+
+const ajaxForms = qsa('.contact-form, .partner-form, .newsletter');
+let toastTimer = 0;
+
+function toastNode() {
+    let toast = qs('.toast');
+
+    if (toast) {
+        return toast;
+    }
+
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.hidden = true;
+    toast.innerHTML = '<div class="toast-row"><p class="toast-message" role="status"></p><button class="toast-close" type="button" aria-label="Close">×</button></div><span class="toast-progress" aria-hidden="true"></span>';
+    document.body.appendChild(toast);
+    qs('.toast-close', toast).addEventListener('click', hideToast);
+
+    return toast;
+}
+
+function hideToast() {
+    const toast = qs('.toast');
+    window.clearTimeout(toastTimer);
+    if (toast) {
+        toast.hidden = true;
+    }
+}
+
+function showSuccessToast(message) {
+    const toast = toastNode();
+    const progress = qs('.toast-progress', toast);
+    qs('.toast-message', toast).textContent = message;
+    toast.hidden = false;
+    progress.style.animation = 'none';
+    progress.offsetWidth;
+    progress.style.animation = '';
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(hideToast, 5000);
+}
+
+function clearFormErrors(form) {
+    qsa('[aria-invalid="true"]', form).forEach((field) => {
+        field.removeAttribute('aria-invalid');
+    });
+    qsa('.field-error', form).forEach((error) => {
+        error.textContent = '';
+        error.classList.add('is-empty');
+    });
+}
+
+function setFormError(form, name, message) {
+    const field = qs('[name="' + name + '"]', form);
+    let error = field?.id ? document.getElementById(field.id + '_error') : null;
+
+    if (!error && name === 'g-recaptcha-response') {
+        error = qs('#recaptcha_error', form);
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'field-error';
+            error.id = 'recaptcha_error';
+            qs('.recaptcha-field', form)?.appendChild(error);
+        }
+    }
+
+    if (!error && field) {
+        error = document.createElement('p');
+        error.className = 'field-error';
+        field.insertAdjacentElement('afterend', error);
+    }
+
+    if (field) {
+        field.setAttribute('aria-invalid', 'true');
+    }
+
+    if (error) {
+        error.textContent = message;
+        error.classList.remove('is-empty');
+    }
+
+    return field;
+}
+
+function resetRecaptcha(form) {
+    const widget = qs('[data-recaptcha]', form);
+    if (!widget || !window.grecaptcha) {
+        return;
+    }
+
+    const widgets = qsa('[data-recaptcha]');
+    const index = widgets.indexOf(widget);
+    if (index >= 0) {
+        window.grecaptcha.reset(index);
+    }
+}
+
+ajaxForms.forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+        if (event.defaultPrevented) {
+            return;
+        }
+
+        event.preventDefault();
+        clearFormErrors(form);
+
+        const button = qs('[type="submit"]', form);
+        if (button) {
+            button.disabled = true;
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: new FormData(form),
+            });
+            const payload = await response.json().catch(() => ({}));
+
+            if (response.status === 422) {
+                const errors = payload.errors || {};
+                let firstInvalid = null;
+                Object.keys(errors).forEach((name) => {
+                    const field = setFormError(form, name, errors[name][0]);
+                    if (!firstInvalid && field) {
+                        firstInvalid = field;
+                    }
+                });
+                resetRecaptcha(form);
+                firstInvalid?.focus();
+                return;
+            }
+
+            if (!response.ok || !payload.message) {
+                setFormError(form, 'g-recaptcha-response', 'Something went wrong. Please try again.');
+                resetRecaptcha(form);
+                return;
+            }
+
+            form.reset();
+            resetRecaptcha(form);
+            showSuccessToast(payload.message);
+        } catch (error) {
+            setFormError(form, 'g-recaptcha-response', 'Something went wrong. Please try again.');
+        } finally {
+            if (button) {
+                button.disabled = false;
+            }
+        }
+    });
+});

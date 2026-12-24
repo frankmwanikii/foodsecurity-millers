@@ -7,6 +7,7 @@ use App\Mail\EnquiryConfirmation;
 use App\Mail\EnquiryReceived;
 use App\Rules\ValidRecaptcha;
 use App\Support\Recaptcha;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -18,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 
 class EnquiryController extends Controller
 {
-    public function contact(Request $request): RedirectResponse
+    public function contact(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate($this->withRecaptcha([
             'first_name' => ['required', 'string', 'max:80'],
@@ -33,10 +34,10 @@ class EnquiryController extends Controller
         $this->store('contact', $data);
         $this->notify('contact', $data);
 
-        return back()->with('status', 'Thank you. We have received your message and will reply shortly.');
+        return $this->respond($request, 'Thank you. We have received your message and will reply shortly.');
     }
 
-    public function partnership(Request $request): RedirectResponse
+    public function partnership(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate($this->withRecaptcha([
             'first_name' => ['required', 'string', 'max:80'],
@@ -64,10 +65,10 @@ class EnquiryController extends Controller
         $this->store('partnership', $data);
         $this->notify('partnership', $data);
 
-        return back()->with('status', 'Thank you. We have received your partnership enquiry and will respond promptly.');
+        return $this->respond($request, 'Thank you. We have received your partnership enquiry and will respond promptly.');
     }
 
-    public function newsletter(Request $request): RedirectResponse
+    public function newsletter(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate($this->withRecaptcha([
             'email' => ['required', 'email', 'max:120'],
@@ -75,7 +76,16 @@ class EnquiryController extends Controller
 
         $this->store('newsletter', $this->withoutRecaptcha($data));
 
-        return back()->with('status', 'You are subscribed. We will send mill updates to that email.');
+        return $this->respond($request, 'You are subscribed. We will send mill updates to that email.');
+    }
+
+    private function respond(Request $request, string $message): RedirectResponse|JsonResponse
+    {
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $message]);
+        }
+
+        return back()->with('status', $message);
     }
 
     /**
